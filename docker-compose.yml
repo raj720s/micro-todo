@@ -1,0 +1,91 @@
+services:
+  message-broker:
+    build: ./server/message-broker
+    ports:
+      - "3003:3003"
+    environment:
+      PORT: 3003
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3003/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  todo-service:
+    build: ./server/todo-service
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DATABASE_URL: "file:./dev.db"
+      JWT_SECRET: clearlist-dev-secret-change-me
+      BROKER_URL: http://message-broker:3003
+      SELF_URL: http://todo-service:3001   # webhook target for the broker
+    volumes:
+      - todo-db:/app/prisma
+    depends_on:
+      message-broker:
+        condition: service_healthy
+
+  user-service:
+    build: ./server/user-service
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      DATABASE_URL: "file:./dev.db"
+      JWT_SECRET: clearlist-dev-secret-change-me
+      JWT_EXPIRES_IN: 7d
+      BROKER_URL: http://message-broker:3003
+      SELF_URL: http://user-service:3002
+    volumes:
+      - user-db:/app/prisma
+    depends_on:
+      message-broker:
+        condition: service_healthy
+
+  api-gateway:
+    build: ./server/api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      TODO_SERVICE_URL: http://todo-service:3001
+      USER_SERVICE_URL: http://user-service:3002
+      BROKER_URL: http://message-broker:3003
+    depends_on:
+      todo-service:
+        condition: service_started
+      user-service:
+        condition: service_started
+
+  todo-mfe:
+    build:
+      context: ./client
+      dockerfile: todo-mfe/Dockerfile
+    ports:
+      - "5174:5174"
+
+  user-mfe:
+    build:
+      context: ./client
+      dockerfile: user-mfe/Dockerfile
+    ports:
+      - "5175:5175"
+
+  host-app:
+    build:
+      context: ./client
+      dockerfile: host-app/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:3000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - todo-mfe
+      - user-mfe
+      - api-gateway
+
+volumes:
+  todo-db:
+  user-db:

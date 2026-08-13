@@ -1,0 +1,230 @@
+.auth-shell {
+  --ink: #0f766e;
+  --ink-deep: #0b5f59;
+  --charcoal: #1a2422;
+  --muted: #5c6b68;
+  --line: #c9d6d3;
+  --surface: rgba(255, 255, 255, 0.86);
+  --danger: #b42318;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.auth-header {
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.auth-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.lede {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+}
+
+.auth-panel {
+  padding: 1.15rem;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid rgba(201, 214, 211, 0.9);
+  box-shadow: 0 14px 36px rgba(26, 36, 34, 0.06);
+  backdrop-filter: blur(10px);
+  animation: rise 0.5s var(--ease) both;
+}
+
+.auth-panel--loading {
+  display: grid;
+  place-items: center;
+  gap: 0.65rem;
+  min-height: 10rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: rgba(15, 118, 110, 0.06);
+  margin-bottom: 1rem;
+}
+
+.mode-toggle__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.mode-toggle__btn:hover {
+  color: var(--charcoal);
+}
+
+.mode-toggle__btn.is-active {
+  background: #fff;
+  color: var(--ink-deep);
+  box-shadow: 0 1px 3px rgba(26, 36, 34, 0.08);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--charcoal);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.banner {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.banner--error {
+  background: rgba(180, 35, 24, 0.08);
+  color: var(--danger);
+  border: 1px solid rgba(180, 35, 24, 0.2);
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid rgba(201, 214, 211, 0.9);
+  box-shadow: 0 14px 36px rgba(26, 36, 34, 0.06);
+  animation: rise 0.5s var(--ease) both;
+}
+
+.avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--ink-deep);
+  background:
+    linear-gradient(145deg, rgba(15, 118, 110, 0.18), rgba(56, 103, 140, 0.12));
+  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+.profile-meta h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+
+.profile-meta p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.pulse-line {
+  width: 3.5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--ink), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}

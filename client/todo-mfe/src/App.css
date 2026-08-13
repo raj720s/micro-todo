@@ -1,0 +1,365 @@
+.todo-app {
+  --ink: #0f766e;
+  --ink-deep: #0b5f59;
+  --charcoal: #1a2422;
+  --muted: #5c6b68;
+  --line: #c9d6d3;
+  --surface: rgba(255, 255, 255, 0.82);
+  --danger: #b42318;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.todo-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.lede {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  max-width: 28rem;
+}
+
+.todo-stats {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.stat {
+  min-width: 4.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid rgba(201, 214, 211, 0.85);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.stat__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-deep);
+}
+
+.stat__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.todo-composer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid rgba(201, 214, 211, 0.9);
+  box-shadow: 0 10px 30px rgba(26, 36, 34, 0.05);
+  backdrop-filter: blur(10px);
+  animation: rise 0.5s var(--ease) both;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--charcoal);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.composer-submit {
+  align-self: end;
+  white-space: nowrap;
+}
+
+.banner {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.banner--error {
+  background: rgba(180, 35, 24, 0.08);
+  color: var(--danger);
+  border: 1px solid rgba(180, 35, 24, 0.2);
+}
+
+.filter-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.filter-chip:hover {
+  color: var(--charcoal);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.filter-chip.is-active {
+  color: var(--ink-deep);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 118, 110, 0.25);
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(201, 214, 211, 0.85);
+  box-shadow: 0 8px 24px rgba(26, 36, 34, 0.04);
+  animation: rise 0.45s var(--ease) both;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(15, 118, 110, 0.28);
+}
+
+.todo-item.is-done {
+  opacity: 0.72;
+}
+
+.todo-item.is-done .todo-body h3 {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.check {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.check:hover {
+  border-color: var(--ink);
+}
+
+.check__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.todo-item.is-done .check {
+  border-color: var(--ink);
+  background: rgba(15, 118, 110, 0.1);
+}
+
+.todo-item.is-done .check__dot {
+  background: var(--ink);
+  transform: scale(1.05);
+}
+
+.todo-body {
+  text-align: left;
+  min-width: 0;
+}
+
+.todo-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.todo-body p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.todo-empty {
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-radius: 18px;
+  border: 1px dashed rgba(15, 118, 110, 0.28);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
+}
+
+.todo-empty h2 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  color: var(--charcoal);
+  font-size: 1.35rem;
+}
+
+.todo-empty p {
+  margin: 0;
+  max-width: 22rem;
+}
+
+.empty-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.2), rgba(56, 103, 140, 0.12));
+  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+.pulse-line {
+  width: 3.5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--ink), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .todo-composer {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-submit {
+    width: 100%;
+  }
+
+  .todo-item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .todo-actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .todo-actions .btn {
+    flex: 1;
+  }
+}

@@ -1,0 +1,32 @@
+:root {
+  --ink: #0f766e;
+  --ink-deep: #0b5f59;
+  --charcoal: #1a2422;
+  --muted: #5c6b68;
+  --line: #c9d6d3;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 90% 60% at 10% -10%, rgba(15, 118, 110, 0.16), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(56, 103, 140, 0.14), transparent 50%),
+    linear-gradient(165deg, #eef3f2 0%, #e4ecea 100%);
+}
+
+#root {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.75rem 0 3rem;
+}
